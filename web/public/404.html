@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Barad Atlanta · Loading</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      SPA fallback for GitHub Pages.
+      Based on https://github.com/rafgraph/spa-github-pages (MIT).
+      Rewrites a direct deep-link into a querystring that the main index.html
+      expands back into a real path before the router boots.
+    -->
+    <script>
+      (function () {
+        var segmentCount = 1; // /albaraduae/<...> — drop 1 segment
+        var l = window.location;
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            l.pathname
+              .split('/')
+              .slice(0, 1 + segmentCount)
+              .join('/') +
+            '/?/' +
+            l.pathname
+              .slice(1)
+              .split('/')
+              .slice(segmentCount)
+              .join('/')
+              .replace(/&/g, '~and~') +
+            (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+            l.hash
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
